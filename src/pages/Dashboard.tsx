@@ -40,7 +40,6 @@ interface NotificationData {
   text: string;
 }
 
-// 🚀 NEW: Activity Log Data Interface
 interface ActivityLogData {
   action: string;
   details: string;
@@ -56,7 +55,6 @@ export default function Dashboard() {
   const [syncedFiles, setSyncedFiles] = useState<FileData[]>([]);
   const [notifications, setNotifications] = useState<NotificationData[]>([]);
   
-  // 🚀 NEW: State for Activity Logs
   const [activityLogs, setActivityLogs] = useState<ActivityLogData[]>([]);
   
   const navigate = useNavigate();
@@ -86,7 +84,8 @@ export default function Dashboard() {
 
     fetchDevices();
 
-    const socket = io('http://localhost:5000');
+    // 🚀 FIXED: Updated Localhost to Live Render URL for Socket.io
+    const socket = io('https://jam-shield-backend.onrender.com');
     
     socket.on('device_updated', (data) => {
       if (data.userId === user.id) {
@@ -121,7 +120,6 @@ export default function Dashboard() {
       }
     });
 
-    // 🚀 NEW: Listen for Activity Logs
     socket.on('activity_log_received', (data) => {
       if (data.userId === user.id) {
         setActivityLogs((prev) => [
@@ -151,7 +149,8 @@ export default function Dashboard() {
     const user = JSON.parse(userStr);
 
     try {
-      const response = await axios.post('http://localhost:5000/delete-photo', {
+      // 🚀 FIXED: Updated Localhost to Live Render URL for delete-photo API
+      const response = await axios.post('https://jam-shield-backend.onrender.com/delete-photo', {
         userId: user.id,
         photoUrl: photoUrl
       });
